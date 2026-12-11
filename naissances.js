@@ -4,8 +4,9 @@
   Sans source fiable (non renseignés) : Uways al-Qaranī, Mālik ibn Dīnār, Ḥabīb al-ʿAjamī,
   Dāwūd al-Ṭāʾī, Shaqīq al-Balkhī, Maʿrūf al-Karkhī.
 */
-/* Âges au décès en années lunaires (hégiriennes), selon la tradition ; a = approximatif. */
-window.AGES = {muhammad: [63], abubakr: [63], umar: [63], uthman: [82], ali: [63], zayn: [57], jafar: [65], hasan: [88], 'umar-abdalaziz': [39], fudayl: [80, 'a'], rabia: [88, 'a'], ibrahim: [62, 'a'], mubarak: [63], sufyan: [64], bishr: [77], dhulnun: [70, 'a'], bayazid: [73], abuhanifa: [70], 'imam-malik': [86], shafii: [54], ahmad: [77], sari: [98], junayd: [85, 'a'], abdalqadir: [90], chishti: [96, 'a'], naqshband: [73], suhrawardi: [93]};
+/* Âges au décès en années lunaires, pour les saints dont le livre ne donne pas la naissance ;
+   a = approximatif. Quand le livre donne les deux dates, l’âge est calculé à partir d’elles. */
+window.AGES = {abubakr: [63], umar: [63], uthman: [82], ali: [63], fudayl: [80, 'a'], rabia: [88, 'a'], ibrahim: [62, 'a'], dhulnun: [70, 'a'], bayazid: [73], sari: [98], junayd: [85, 'a']};
 window.NAISS = {
   abubakr:  {h: "v. 51 av. H", g: "v. 573", y: 573, src: "Encyclopædia Britannica"},
   umar:     {h: "", g: "v. 584", y: 584, src: "Wikipedia ; Britannica donne v. 586", src_en: "Wikipedia; Britannica gives c. 586"},
