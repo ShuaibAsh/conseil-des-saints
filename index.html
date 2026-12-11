@@ -36,14 +36,14 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding
 nav{display:flex;flex-wrap:wrap;gap:2px;margin-inline-start:auto}
 nav a{text-decoration:none;padding:10px 12px;border-radius:3px;font-size:17px;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:rgb(255 255 255/.1)}
-nav .lang{display:inline-flex;margin-inline-start:10px;border:1px solid #A8823A;border-radius:4px;overflow:hidden}
-nav .lang button{font:inherit;font-size:14px;letter-spacing:.08em;color:#F3EDE0;background:transparent;border:0;padding:6px 10px;min-height:34px;cursor:pointer}
-nav .lang button+button{border-left:1px solid #A8823A}
-nav .lang button:hover{background:rgb(255 255 255/.08)}
-nav .lang button[aria-pressed=true]{background:#A8823A;color:#2a1015;cursor:default}
-nav .theme{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-start:8px;border:1px solid #A8823A;border-radius:4px;background:transparent;color:#F3EDE0;cursor:pointer;padding:0}
-nav .theme:hover{background:rgb(255 255 255/.08)}
-nav .theme .sun{display:none}:root.dark nav .theme .sun{display:block}:root.dark nav .theme .moon{display:none}
+.hctl .lang{display:inline-flex;margin-inline-start:10px;border:1px solid #A8823A;border-radius:4px;overflow:hidden}
+.hctl .lang button{font:inherit;font-size:14px;letter-spacing:.08em;color:#F3EDE0;background:transparent;border:0;padding:6px 10px;min-height:34px;cursor:pointer}
+.hctl .lang button+button{border-left:1px solid #A8823A}
+.hctl .lang button:hover{background:rgb(255 255 255/.08)}
+.hctl .lang button[aria-pressed=true]{background:#A8823A;color:#2a1015;cursor:default}
+.hctl .theme{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-start:8px;border:1px solid #A8823A;border-radius:4px;background:transparent;color:#F3EDE0;cursor:pointer;padding:0}
+.hctl .theme:hover{background:rgb(255 255 255/.08)}
+.hctl .theme .sun{display:none}:root.dark .hctl .theme .sun{display:block}:root.dark .hctl .theme .moon{display:none}
 nav a[aria-current=page]{background:#F3EDE0;color:#6B1D2A}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* ornements */
@@ -86,6 +86,7 @@ h3{font-size:21px}
 .card:hover img{transform:rotate(-6deg)}
 .card h3{margin-top:10px;font-size:20px;color:var(--car)}
 .card .sub{font-style:italic;color:var(--soft);font-size:15px;line-height:1.35;margin-top:4px}
+.card .bd{display:flex;flex-direction:column;align-items:center;flex:1;width:100%}
 .card .meta{margin-top:auto;padding-top:10px;font-size:14px;color:var(--soft);font-variant-numeric:lining-nums}
 .card .tag{position:absolute;top:10px;left:12px;font-size:13px;color:var(--gold)}
 .card .fav{position:absolute;top:8px;right:10px;color:var(--gold);font-size:18px}
@@ -230,10 +231,91 @@ html[lang=ur] .tl,html[lang=ur] .fig{direction:ltr}
 html[lang=ur] .tl .n{direction:rtl;text-align:right}
 html[lang=ur] .tip{direction:rtl;text-align:right}
 html[lang=ur] .arr svg{transform:scaleX(-1)}
+@media(max-width:700px){html[lang=ur] .arr svg{transform:none}}
 html[lang=ur] .fig text{font-family:"Noto Nastaliq Urdu",serif}
 html[lang=ur] .reg.now{letter-spacing:0}
 html[lang=ur] .cq,html[lang=ur] .vers{font-size:1.05em}
 html[lang=ur] .hon{font-family:"Scheherazade New",serif}
+
+.hctl{display:flex;align-items:center}
+nav .ni{display:none}
+@media(hover:none){.card:hover{translate:none}.card:hover img{transform:none}}
+@media(max-width:700px){
+html{scroll-padding-top:70px}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20}
+header .wrap{flex-wrap:nowrap;gap:10px;padding-block:8px;padding-inline:12px}
+.brand{gap:8px;flex:1}
+.brand svg{width:26px;height:26px}
+.brand b{font-size:19px}
+.brand small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hctl{gap:6px;flex:none}
+.hctl .lang{margin:0}
+.hctl .lang button{padding:4px 7px;min-height:34px;font-size:13px;letter-spacing:.04em}
+.hctl .theme{margin:0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--brick);border-top:2px solid #A8823A;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgb(0 0 0/.18)}
+nav a{flex-direction:column;justify-content:center;gap:2px;padding:5px 2px;min-height:54px;font-size:12px;line-height:1.1;color:#F3EDE0;opacity:.78;text-align:center;border-radius:8px}
+nav a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav .ni{display:block}
+nav a[aria-current=page]{background:rgb(255 255 255/.1);color:#E8C77A;opacity:1}
+.toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+.band{padding-block:20px 28px}
+h1{font-size:30px}
+.lede{font-size:16px}
+.home{gap:18px}
+.tools{margin-top:16px;gap:10px}
+.field input{font-size:16px;min-height:46px}
+.daily{grid-template-columns:72px minmax(0,1fr);gap:6px 14px;padding:16px}
+.daily blockquote{font-size:17px}
+.daily .acts .btn{flex:1;justify-content:center}
+.grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.card{flex-direction:row;text-align:start;align-items:center;gap:14px;padding:10px 14px 10px 10px}
+.card img{width:64px;flex:none}
+.card .bd{align-items:flex-start;min-width:0}
+.card .sub{display:block;font-size:14px;margin-top:1px}
+.card .meta{font-size:13.5px;margin-top:2px}
+.card:has(.fav) .bd{padding-inline-end:22px}
+.card h3{margin:0;font-size:18px}
+.card .meta{margin:0;padding:0}
+.card .fav{top:50%;translate:0 -50%;right:12px}
+.plate{padding:14px 16px 18px}
+.plate img{width:170px;margin:6px auto 2px}
+.plate h1{font-size:28px}
+.plate .meta{margin:10px 0 12px;font-size:14px}
+.plate .acts .btn{width:100%;justify-content:center}
+.ex{font-size:21px}
+.txt p{text-align:start;hyphens:auto}
+.txt h2{margin:28px 0 10px}
+.txt .cq{padding:0 .8em}
+.pn{flex-direction:column}
+.pn a{padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.ax .trk span:nth-child(even){visibility:hidden}
+.ax{top:55px}
+.chain .row{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;overflow:visible;gap:2px}
+.node{width:auto;flex-direction:row;gap:12px;text-align:start;padding:4px 8px 4px 4px}
+.node img{width:56px;margin:0}
+.arr{flex-direction:row;max-width:none;gap:10px;padding-inline-start:18px;text-align:start}
+.arr svg{rotate:90deg;margin:0}
+.draw img{width:88px}
+.draw blockquote{font-size:20px}
+
+.mapctl .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.mapctl .chip{flex:none}
+.side{padding:14px}
+.chain{padding:14px}
+.chain .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.node,.arr{flex:none}
+.qs{columns:1}
+.q p{font-size:18px}
+.draw{gap:14px;padding:18px}
+.draw .btn{flex:1;justify-content:center}
+footer .wrap{padding-block:20px}
+footer img{width:56px}
+footer p{font-size:15px}
+.tip{max-width:calc(100vw - 24px)}
+}
+html[lang=ur] .card{text-align:right}
+@media(max-width:700px){html[lang=ur] .card .fav{right:auto;left:12px}html[lang=ur] nav a{font-size:11.5px;line-height:2;min-height:60px;padding-block:2px 6px;gap:0}html[lang=ur] .brand small{line-height:1.9}html[lang=ur] .brand b{font-size:18px}html[lang=ur] .brand small{font-size:10px}}
 </style>
 </head>
 <body>
@@ -244,14 +326,16 @@ html[lang=ur] .hon{font-family:"Scheherazade New",serif}
       <span class="bt"><b data-en="In the Company &lt;i&gt;of Saints&lt;/i&gt;">Le Conseil <i>des Saints</i></b><small data-en="by Shaykh-ul-Islam Dr. Muhammad Tahir-ul-Qadri">par Shaykh-ul-Islam Dr. Muhammad Tahir-ul-Qadri</small></span>
     </a>
     <nav aria-label="Rubriques" data-en-al="Sections">
-      <a href="#saints" data-en="Saints">Les saints</a>
-      <a href="#chronologie" data-en="Timeline">Chronologie</a>
-      <a href="#carte" data-en="Map">Carte</a>
-      <a href="#filiations" data-en="Lineages">Filiations</a>
-      <a href="#conseils" data-en="Wisdom">Conseils</a>
+      <a href="#saints"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><rect x="7" y="7" width="10" height="10"/><rect x="7" y="7" width="10" height="10" transform="rotate(45 12 12)"/></svg><span data-en="Saints">Les saints</span></a>
+      <a href="#chronologie"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12M3 12h18M3 17h9"/><circle cx="15" cy="7" r="1.6" fill="currentColor"/><circle cx="21" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg><span data-en="Timeline">Chronologie</span></a>
+      <a href="#carte"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-en="Map">Carte</span></a>
+      <a href="#filiations"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><circle cx="6" cy="19.5" r="2.2"/><circle cx="18" cy="19.5" r="2.2"/><path d="M12 6.7V12M12 12l-6 5.3M12 12l6 5.3"/></svg><span data-en="Lineages">Filiations</span></a>
+      <a href="#conseils"><svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h5"/></svg><span data-en="Wisdom">Conseils</span></a>
+    </nav>
+    <div class="hctl">
       <span class="lang" id="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="ur" lang="ur" aria-label="اردو">اردو</button></span>
       <button class="theme" id="theme" type="button" aria-label="Mode jour / nuit" data-en-al="Day / night mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -459,8 +543,8 @@ function renderGrid(){
     
     ${favs.has(s.id) ? `<span class="fav" aria-label="${L('favori', 'favourite')}">★</span>` : ''}
     <img class="disc" src="${img(s.id)}" alt="" loading="lazy" width="150" height="150">
-    <h3>${name(s)}</h3>${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${snippet(s, qn)}
-    <div class="meta">${esc(PLS(s.place))} · ${esc(DT(cal === 'h' ? s.h : s.g))}</div></a>`).join('')
+    <div class="bd"><h3>${name(s)}</h3>${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${snippet(s, qn)}
+    <div class="meta">${esc(PLS(s.place))} · ${esc(DT(cal === 'h' ? s.h : s.g))}</div></div></a>`).join('')
     : `<p class="empty">${L('Aucun saint ne correspond. Essayez une autre orthographe, par exemple « junayd » ou « basra ».', 'No saint matches. Try another spelling, for example “junayd” or “basra”.')}</p>`;
 }
 $('q').addEventListener('input', e => { st.q = e.target.value; renderGrid() });
@@ -651,7 +735,7 @@ function drawMap(){
 }
 const mapRO = new ResizeObserver(drawMap); mapRO.observe(mapEl);
 const pick = c => { city = c; drawMap(); renderSide() };
-mapEl.addEventListener('click', e => { const c = e.target.closest('.city'); if (c) pick(c.dataset.c) });
+mapEl.addEventListener('click', e => { const c = e.target.closest('.city'); if (c) { pick(c.dataset.c); if (matchMedia('(max-width:700px)').matches) $('mapside').scrollIntoView({behavior: 'smooth', block: 'start'}) } });
 mapEl.addEventListener('keydown', e => { const c = e.target.closest('.city'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(c.dataset.c) } });
 $('mapside').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.c) });
 function renderSide(){
