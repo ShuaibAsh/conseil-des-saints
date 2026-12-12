@@ -84,6 +84,9 @@ h3{font-size:21px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 14px 16px;transition:border-color .2s,translate .2s}
 .card:hover{border-color:var(--gold);translate:0 -2px}
+.card.nabi{background:linear-gradient(135deg,light-dark(#F6E7BE,#3b2a12),light-dark(#EBD6A0,#2a1d0d));border:1.5px solid var(--gold);box-shadow:0 0 0 3px light-dark(rgba(168,130,58,.18),rgba(207,169,95,.16)),0 6px 18px light-dark(rgba(120,90,30,.18),rgba(0,0,0,.35))}
+.card.nabi h3{color:light-dark(#6b4a12,#e9c77c)}
+.card.nabi .sub,.card.nabi .meta{color:light-dark(#6e5530,#d4bd8e)}
 .card img{width:min(150px,80%);transition:transform .5s}
 .card:hover img{transform:rotate(-6deg)}
 .card h3{margin-top:10px;font-size:20px;color:var(--car)}
@@ -566,7 +569,7 @@ function renderGrid(){
   const n = list.filter(s => !s.grp).length;
   const m = list.length - n;
   $('count').textContent = UR ? (list.length ? `${n} اولیاء${m ? ` اور ${m} اجتماعی ابواب` : ''}` : '') : list.length ? `${n} saint${n > 1 ? 's' : ''}${m ? (EN ? ` and ${m} collective chapter${m > 1 ? 's' : ''}` : ` et ${m} chapitre${m > 1 ? 's' : ''} collectif${m > 1 ? 's' : ''}`) : ''}` : '';
-  $('grid').innerHTML = list.length ? list.map(s => `<a class="card" href="#${esc(s.id)}">
+  $('grid').innerHTML = list.length ? list.map(s => `<a class="card${s.id === 'muhammad' ? ' nabi' : ''}" href="#${esc(s.id)}">
     
     ${favs.has(s.id) ? `<span class="fav" aria-label="${L('favori', 'favourite')}">★</span>` : ''}
     <img class="disc" src="${img(s.id)}" alt="" loading="lazy" width="150" height="150">
