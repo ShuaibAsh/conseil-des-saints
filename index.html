@@ -207,6 +207,8 @@ mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;bor
 .qs{columns:2 340px;column-gap:28px;margin-top:26px}
 .q{break-inside:avoid;margin:0 0 16px;padding:14px 16px;border-inline-start:2px solid var(--gold);background:var(--paper);border-radius:0 6px 6px 0}
 .q p{margin:0;font-style:italic;font-size:19px;line-height:1.4}
+.qref{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--soft);font-style:normal}
+#r-who .qref{margin-top:8px}
 .q div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:15px;color:var(--soft)}
 .q a{color:var(--car)}
 .mini{font:inherit;font-size:14px;background:none;border:0;color:var(--gold);cursor:pointer;min-height:36px;padding:0 4px}
@@ -580,11 +582,19 @@ function srcOf(o){
   const n = SRC_NOTE[CONS.indexOf(o)], t = T[o.id], r = n && t && t.refs && t.refs[n];
   return r ? plain(r).replace(/al- /g, 'al-').replace(/^[\d۰-۹]+۔\s*/gm, '').split('\n').map(x => x.trim()).filter(Boolean).join(UR ? '؛ ' : ' ; ').replace(/ ([:;]) /g, EN && !UR ? '$1 ' : ' $1 ') : '';
 }
-const cite = (txt, id, src) => { const sn = {name: byId[id].name + (id === 'muhammad' ? ' ﷺ' : '')}, pg = T[id] && T[id].pages;
-  const ref = UR ? `— ${sn.name}، بحوالہ: تذکرے اور صحبتیں، شیخ الاسلام ڈاکٹر محمد طاہر القادری، منہاج القرآن پبلی کیشنز${pg ? `، ص ${pg}` : ''}۔`
-    : EN ? `— ${sn.name}, in In the Company of Saints by Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri (French edition: Le Conseil des Saints, Éditions Minhaj${pg ? `, pp. ${pg}` : ''}).`
-    : `— ${sn.name}, rapporté dans Le Conseil des Saints, Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Éditions Minhaj${pg ? `, p. ${pg}` : ''}.`;
-  return [QQ(txt), ref, src ? `${L('Source citée : ', 'Source cited: ')}${src}${UR ? '' : ''}` : ''].filter(Boolean).join('\n') };
+/* pages de l'édition ourdoue (Tazkiray aur Suhbatain), citée dans la version anglaise */
+const PG_UR = {"muhammad":"33-36","abubakr":"37-38","umar":"39-43","uthman":"43-44","ali":"44-45","zayn":"46-48","jafar":"49-50","uways":"51-53","hasan":"54-57","umar-abdalaziz":"58-60","malik":"61-62","fudayl":"63-66","rabia":"67-70","habib":"71-72","ibrahim":"73-77","mubarak":"78-79","sufyan":"80-81","dawud":"82-84","bishr":"85-87","shaqiq":"88-89","dhulnun":"90-93","bayazid":"94-96","abuhanifa":"97-98","imam-malik":"98-100","shafii":"100-101","ahmad":"101-102","maruf":"103-105","sari":"106-108","junayd":"109-111","abdalqadir":"112-135","chishti":"136-140","naqshband":"141-144","suhrawardi":"145-147"};
+const pgOf = id => EN && !UR ? PG_UR[id] : T[id] && T[id].pages;
+const bookRef = (id, full) => { const pg = pgOf(id);
+  if (UR) return `تذکرے اور صحبتیں${full ? '، شیخ الاسلام ڈاکٹر محمد طاہر القادری، منہاج القرآن پبلی کیشنز' : ''}${pg ? `، ص ${pg}` : ''}`;
+  if (EN) return `Tazkiray aur Suhbatain${full ? ' (Remembrance and the Company of the Pious) by Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Minhaj-ul-Quran Publications' : ' (Urdu)'}${pg ? `, pp. ${pg}` : ''}`;
+  return `Le Conseil des Saints${full ? ', Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Éditions Minhaj' : ''}${pg ? `, p. ${pg}` : ''}`;
+};
+const cite = (txt, id, src) => { const nm = byId[id].name + (id === 'muhammad' ? ' ﷺ' : '');
+  const ref = UR ? `— ${nm}، بحوالہ: ${bookRef(id, 1)}۔` : EN ? `— ${nm}, in ${bookRef(id, 1)}.` : `— ${nm}, rapporté dans ${bookRef(id, 1)}.`;
+  return [QQ(txt), ref, src ? `${L('Source citée : ', 'Source cited: ')}${src}` : ''].filter(Boolean).join('\n') };
+const refHtml = o => { const src = srcOf(o), b = esc(bookRef(o.id)).replace(/^(Le Conseil des Saints|Tazkiray aur Suhbatain|تذکرے اور صحبتیں)/, '<i>$1</i>');
+  return `<small class="qref">${b}${src ? `<br>${esc(L('Source citée : ', 'Source cited: ') + src)}` : ''}</small>` };
 const QQ = x => UR ? `’’${x}‘‘` : EN ? `“${x}”` : `« ${x} »`;
 const now = new Date();
 let dayIx = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % CONS.length;
@@ -597,10 +607,10 @@ function showDaily(){
 }
 $('d-next').onclick = () => { dayIx = other(dayIx); showDaily() };
 let rIx = Math.floor(Math.random() * CONS.length);
-function showRandom(){ const o = CONS[rIx], s = byId[o.id]; $('r-img').src = img(s.id); $('r-q').textContent = QQ(o.x); $('r-who').innerHTML = `<a href="#${esc(s.id)}" style="color:var(--car)">${name(s)}</a> · ${esc(PLS(s.place))} · ${esc(DT(s.g))}` }
+function showRandom(){ const o = CONS[rIx], s = byId[o.id]; $('r-img').src = img(s.id); $('r-q').textContent = QQ(o.x); $('r-who').innerHTML = `<a href="#${esc(s.id)}" style="color:var(--car)">${name(s)}</a> · ${esc(PLS(s.place))} · ${esc(DT(s.g))}${refHtml(o)}` }
 $('r-next').onclick = () => { rIx = other(rIx); showRandom() };
 $('r-copy').onclick = () => { const o = CONS[rIx]; copy(cite(o.x, o.id, srcOf(o))) };
-const consCard = o => `<figure class="q"><p>${esc(QQ(o.x))}</p><div><a href="#${esc(o.id)}">${name(byId[o.id])}</a><button class="mini" type="button" data-say="${CONS.indexOf(o)}">${L('Copier', 'Copy')}</button></div></figure>`;
+const consCard = o => `<figure class="q"><p>${esc(QQ(o.x))}</p><div><a href="#${esc(o.id)}">${name(byId[o.id])}</a><button class="mini" type="button" data-say="${CONS.indexOf(o)}">${L('Copier', 'Copy')}</button></div>${refHtml(o)}</figure>`;
 function renderCons(){
   const qn = norm($('sq').value.trim()), list = CONS.filter(o => !qn || norm(o.x + ' ' + byId[o.id].name).includes(qn));
   $('sn').textContent = UR ? (qn ? `${CONS.length} میں سے ${list.length} اقوال` : `${CONS.length} اقوالِ زریں`) : qn ? (EN ? `${list.length} pearl${list.length > 1 ? 's' : ''} of wisdom out of ${CONS.length}` : `${list.length} conseil${list.length > 1 ? 's' : ''} sur ${CONS.length}`) : (EN ? `${CONS.length} pearls of wisdom` : `${CONS.length} conseils`);
