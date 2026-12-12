@@ -580,7 +580,7 @@ const CONS = (window.CONSEILS || []).filter(o => byId[o.id]);
 const SRC_NOTE = {9: '2', 15: '1'};
 function srcOf(o){
   const n = SRC_NOTE[CONS.indexOf(o)], t = T[o.id], r = n && t && t.refs && t.refs[n];
-  return r ? plain(r).replace(/al- /g, 'al-').replace(/^[\d۰-۹]+۔\s*/gm, '').split('\n').map(x => x.trim()).filter(Boolean).join(UR ? '؛ ' : ' ; ').replace(/ ([:;]) /g, EN && !UR ? '$1 ' : ' $1 ') : '';
+  return r ? plain(r).replace(/al- /g, 'al-').replace(/^[\d۰-۹]+۔\s*/gm, '').split('\n').map(x => x.trim()).filter(Boolean).join(UR ? '؛ ' : ' ; ').replace(/\s([:;])\s/g, EN && !UR ? '$1 ' : ' $1 ') : '';
 }
 /* pages de l'édition ourdoue (Tazkiray aur Suhbatain), citée dans la version anglaise */
 const PG_UR = {"muhammad":"33-36","abubakr":"37-38","umar":"39-43","uthman":"43-44","ali":"44-45","zayn":"46-48","jafar":"49-50","uways":"51-53","hasan":"54-57","umar-abdalaziz":"58-60","malik":"61-62","fudayl":"63-66","rabia":"67-70","habib":"71-72","ibrahim":"73-77","mubarak":"78-79","sufyan":"80-81","dawud":"82-84","bishr":"85-87","shaqiq":"88-89","dhulnun":"90-93","bayazid":"94-96","abuhanifa":"97-98","imam-malik":"98-100","shafii":"100-101","ahmad":"101-102","maruf":"103-105","sari":"106-108","junayd":"109-111","abdalqadir":"112-135","chishti":"136-140","naqshband":"141-144","suhrawardi":"145-147"};
