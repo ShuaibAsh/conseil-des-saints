@@ -109,6 +109,8 @@ mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;bor
 .txt h2{margin:38px 0 14px;display:flex;align-items:center;gap:12px}
 .txt h2::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.5}
 .txt p{margin:0 0 .9em;text-align:justify;hyphens:auto}
+.txt p.first.fs::first-letter{all:unset}
+.txt p.fs .dc{float:left;font-size:4.1em;line-height:.85;padding:.06em .1em 0 0;color:var(--car)}
 .txt p.first::first-letter{float:left;font-size:4.1em;line-height:.85;padding:.06em .1em 0 0;color:var(--car)}
 .txt ul{list-style:none;padding:0;margin:0}
 .txt li{padding-inline-start:1.3em;position:relative;margin-bottom:.35em}
@@ -461,6 +463,7 @@ document.documentElement.lang = window.LANG; if (window.LANG === 'ur') document.
 <script src="geo.js"></script>
 <script src="conseils.js"></script>
 <script src="naissances.js"></script>
+<script src="pages.js"></script>
 <script>if (window.LANG === 'en') document.write('<script src="en/saints.js"><\/script><script src="en/textes.js"><\/script><script src="en/conseils.js"><\/script>'); if (window.LANG === 'ur') document.write('<script src="ur/saints.js"><\/script><script src="ur/textes.js"><\/script><script src="ur/conseils.js"><\/script>')</script>
 <script>
 {
@@ -488,7 +491,7 @@ const byId = Object.fromEntries(S.map(s => [s.id, s]));
 const $ = id => document.getElementById(id);
 const plain = x => String(x ?? '').replace(/⟨\/?i⟩|\{\^?\w+\}/g, '');
 const rich = x => esc(x).replace(/⟨i⟩/g, '<i>').replace(/⟨\/i⟩/g, '</i>').replace(/\{\^(\d+)\}/g, (m, n) => `<sup><button class="nr" type="button" data-n="r${n}" aria-label="${L('Référence', 'Reference')} ${n}">${n}</button></sup>`).replace(/\{([a-z])\}/g, (m, l) => `<sup><button class="nr" type="button" data-n="n${l}" aria-label="Note ${l}">${l}</button></sup>`).replace(/\n/g, '<br>');
-const bloc = b => b.t === 'h' ? `<h3 class="ih">${rich(b.x)}</h3>` : b.t === 'li' ? `<li>${rich(b.x)}</li>` : b.t === 'q' ? `<blockquote class="cq">${rich(b.x)}</blockquote>` : b.t === 'v' ? `<p class="vers">${rich(b.x)}</p>` : `<p${b.drop ? ' class="first"' : ''}>${rich(b.x)}</p>`;
+const bloc = b => b.t === 'h' ? `<h3 class="ih">${rich(b.x)}</h3>` : b.t === 'li' ? `<li>${rich(b.x)}</li>` : b.t === 'q' ? `<blockquote class="cq">${rich(b.x)}</blockquote>` : b.t === 'v' ? `<p class="vers">${rich(b.x)}</p>` : b.drop && /^ʿ/.test(b.x) ? `<p class="first fs"><span class="dc">${esc(b.x.slice(0, 2))}</span>${rich(b.x.slice(2))}</p>` : `<p${b.drop ? ' class="first"' : ''}>${rich(b.x)}</p>`;
 const blocsHTML = bl => { let h = '', ul = false; for (const b of bl) { if (b.t === 'li' && !ul) { h += '<ul>'; ul = true } if (b.t !== 'li' && ul) { h += '</ul>'; ul = false } h += bloc(b) } return h + (ul ? '</ul>' : '') };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = v => String(v ?? '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ةۃ]/g, 'ہ').replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/œ/g, 'oe').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').replace(/Æ/g, 'Ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[ʿʾ’'`\-]/g, '').toLowerCase();
@@ -584,16 +587,18 @@ function srcOf(o){
 }
 /* pages de l'édition ourdoue (Tazkiray aur Suhbatain), citée dans la version anglaise */
 const PG_UR = {"muhammad":"33-36","abubakr":"37-38","umar":"39-43","uthman":"43-44","ali":"44-45","zayn":"46-48","jafar":"49-50","uways":"51-53","hasan":"54-57","umar-abdalaziz":"58-60","malik":"61-62","fudayl":"63-66","rabia":"67-70","habib":"71-72","ibrahim":"73-77","mubarak":"78-79","sufyan":"80-81","dawud":"82-84","bishr":"85-87","shaqiq":"88-89","dhulnun":"90-93","bayazid":"94-96","abuhanifa":"97-98","imam-malik":"98-100","shafii":"100-101","ahmad":"101-102","maruf":"103-105","sari":"106-108","junayd":"109-111","abdalqadir":"112-135","chishti":"136-140","naqshband":"141-144","suhrawardi":"145-147"};
-const pgOf = id => EN && !UR ? PG_UR[id] : T[id] && T[id].pages;
-const bookRef = (id, full) => { const pg = pgOf(id);
-  if (UR) return `تذکرے اور صحبتیں${full ? '، شیخ الاسلام ڈاکٹر محمد طاہر القادری، منہاج القرآن پبلی کیشنز' : ''}${pg ? `، ص ${pg}` : ''}`;
-  if (EN) return `Tazkiray aur Suhbatain${full ? ' (Remembrance and the Company of the Pious) by Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Minhaj-ul-Quran Publications' : ' (Urdu)'}${pg ? `, pp. ${pg}` : ''}`;
-  return `Le Conseil des Saints${full ? ', Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Éditions Minhaj' : ''}${pg ? `, p. ${pg}` : ''}`;
+const PGS = window.PAGES || {}, ED = (EN ? PGS.ur : PGS.fr) || {c: {}, q: {}};
+const pgOf = (id, k) => (k != null ? (typeof k === 'number' ? ED.c[k] : ED.q[id]) : null) || (EN && !UR ? PG_UR[id] : T[id] && T[id].pages);
+const pp = pg => UR ? `ص ${pg}` : EN ? `${/-/.test(pg) ? 'pp.' : 'p.'} ${pg}` : `p. ${pg}`;
+const bookRef = (id, full, k) => { const pg = pgOf(id, k);
+  if (UR) return `تذکرے اور صحبتیں${full ? '، شیخ الاسلام ڈاکٹر محمد طاہر القادری، منہاج القرآن پبلی کیشنز' : ''}${pg ? `، ${pp(pg)}` : ''}`;
+  if (EN) return `Tadhkire aur Ṣuḥbatēṅ${full ? ' (Remembrance and the Company of the Pious) by Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Minhaj-ul-Quran Publications' : ' (Urdu)'}${pg ? `, ${pp(pg)}` : ''}`;
+  return `Le Conseil des Saints${full ? ', Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Éditions Minhaj' : ''}${pg ? `, ${pp(pg)}` : ''}`;
 };
-const cite = (txt, id, src) => { const nm = byId[id].name + (id === 'muhammad' ? ' ﷺ' : '');
-  const ref = UR ? `— ${nm}، بحوالہ: ${bookRef(id, 1)}۔` : EN ? `— ${nm}, in ${bookRef(id, 1)}.` : `— ${nm}, rapporté dans ${bookRef(id, 1)}.`;
+const cite = (txt, id, src, k) => { const nm = byId[id].name + (id === 'muhammad' ? ' ﷺ' : '');
+  const ref = UR ? `— ${nm}، بحوالہ: ${bookRef(id, 1, k)}۔` : EN ? `— ${nm}, in ${bookRef(id, 1, k)}.` : `— ${nm}, rapporté dans ${bookRef(id, 1, k)}.`;
   return [QQ(txt), ref, src ? `${L('Source citée : ', 'Source cited: ')}${src}` : ''].filter(Boolean).join('\n') };
-const refHtml = o => { const src = srcOf(o), b = esc(bookRef(o.id)).replace(/^(Le Conseil des Saints|Tazkiray aur Suhbatain|تذکرے اور صحبتیں)/, '<i>$1</i>');
+const refHtml = o => { const src = srcOf(o), b = esc(bookRef(o.id, 0, CONS.indexOf(o))).replace(/^(Le Conseil des Saints|Tadhkire aur Ṣuḥbatēṅ|تذکرے اور صحبتیں)/, '<i>$1</i>');
   return `<small class="qref">${b}${src ? `<br>${esc(L('Source citée : ', 'Source cited: ') + src)}` : ''}</small>` };
 const QQ = x => UR ? `’’${x}‘‘` : EN ? `“${x}”` : `« ${x} »`;
 const now = new Date();
@@ -609,14 +614,14 @@ $('d-next').onclick = () => { dayIx = other(dayIx); showDaily() };
 let rIx = Math.floor(Math.random() * CONS.length);
 function showRandom(){ const o = CONS[rIx], s = byId[o.id]; $('r-img').src = img(s.id); $('r-q').textContent = QQ(o.x); $('r-who').innerHTML = `<a href="#${esc(s.id)}" style="color:var(--car)">${name(s)}</a> · ${esc(PLS(s.place))} · ${esc(DT(s.g))}${refHtml(o)}` }
 $('r-next').onclick = () => { rIx = other(rIx); showRandom() };
-$('r-copy').onclick = () => { const o = CONS[rIx]; copy(cite(o.x, o.id, srcOf(o))) };
+$('r-copy').onclick = () => { const o = CONS[rIx]; copy(cite(o.x, o.id, srcOf(o), CONS.indexOf(o))) };
 const consCard = o => `<figure class="q"><p>${esc(QQ(o.x))}</p><div><a href="#${esc(o.id)}">${name(byId[o.id])}</a><button class="mini" type="button" data-say="${CONS.indexOf(o)}">${L('Copier', 'Copy')}</button></div>${refHtml(o)}</figure>`;
 function renderCons(){
   const qn = norm($('sq').value.trim()), list = CONS.filter(o => !qn || norm(o.x + ' ' + byId[o.id].name).includes(qn));
   $('sn').textContent = UR ? (qn ? `${CONS.length} میں سے ${list.length} اقوال` : `${CONS.length} اقوالِ زریں`) : qn ? (EN ? `${list.length} pearl${list.length > 1 ? 's' : ''} of wisdom out of ${CONS.length}` : `${list.length} conseil${list.length > 1 ? 's' : ''} sur ${CONS.length}`) : (EN ? `${CONS.length} pearls of wisdom` : `${CONS.length} conseils`);
   $('cs').innerHTML = list.map(consCard).join('') || `<p class="empty">${L('Aucun conseil ne contient ce mot.', 'No pearl of wisdom contains this word.')}</p>`;
 }
-const copySay = e => { const b = e.target.closest('[data-say]'); if (b) { const o = CONS[+b.dataset.say]; copy(cite(o.x, o.id, srcOf(o))) } };
+const copySay = e => { const b = e.target.closest('[data-say]'); if (b) { const o = CONS[+b.dataset.say]; copy(cite(o.x, o.id, srcOf(o), CONS.indexOf(o))) } };
 $('cs').addEventListener('click', copySay);
 $('sq').addEventListener('input', renderCons);
 
@@ -653,7 +658,7 @@ function renderSaint(id){
   </div></div>`;
   $('fav').onclick = () => { favs.has(id) ? favs.delete(id) : favs.add(id); store.set('cds-fav', [...favs]); renderSaint(id); buildFilters(); renderGrid(); toast(favs.has(id) ? L('Ajouté aux favoris', 'Added to favourites') : L('Retiré des favoris', 'Removed from favourites')) };
   $('saint').onclick = e => { copySay(e); const b = e.target.closest('.nr'); if (!b) return; const el = document.getElementById(b.dataset.n); if (!el) return; document.querySelectorAll('.notes li.lit').forEach(x => x.classList.remove('lit')); el.classList.add('lit'); el.scrollIntoView({behavior: 'smooth', block: 'center'}) };
-  const cq = $('cq'); if (cq) cq.onclick = () => copy(cite(s.q, s.id, ''));
+  const cq = $('cq'); if (cq) cq.onclick = () => copy(cite(s.q, s.id, '', 'q'));
   document.title = `${s.name} · ${BOOK}`;
 }
 
