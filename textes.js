@@ -225,7 +225,7 @@ window.TEXTES = {
    }
   ],
   "refs": {
-   "2": "Qāḍī ʿIyāḍ, ⟨i⟩al-Shifāʾ⟨/i⟩, 2 : 21 ; Ibn al-Mubārak, ⟨i⟩al-Zuhd⟨/i⟩, 1 : 363 ; Mullā ʿAlī al-Qārī, ⟨i⟩Sharḥ al- Shifāʾ⟨/i⟩, 2 : 40.",
+   "2": "Qāḍī ʿIyāḍ, ⟨i⟩al-Shifāʾ⟨/i⟩, 2 : 21 ; Ibn al-Mubārak, ⟨i⟩al-Zuhd⟨/i⟩, 1 : 363 ; Mullā ʿAlī al-Qārī, ⟨i⟩Sharḥ al-Shifāʾ⟨/i⟩, 2 : 40.",
    "3": "Khafājī, ⟨i⟩Nasīm al-riyāḍ⟨/i⟩, 3 : 355."
   }
  },
