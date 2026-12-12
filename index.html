@@ -574,7 +574,6 @@ $('q').addEventListener('input', e => { st.q = e.target.value; renderGrid() });
 /* conseil du jour / tirage */
 const CONS = (window.CONSEILS || []).filter(o => byId[o.id]);
 /* référence complète pour la copie d'une parole : livre, pages du chapitre, source classique citée par le Shaykh, lien */
-const SITE = 'https://shuaibash.github.io/conseil-des-saints/';
 /* paroles dont le Shaykh donne la source classique : indice du conseil → numéro de la note du chapitre */
 const SRC_NOTE = {9: '2', 15: '1'};
 function srcOf(o){
@@ -585,7 +584,7 @@ const cite = (txt, id, src) => { const sn = {name: byId[id].name + (id === 'muha
   const ref = UR ? `— ${sn.name}، بحوالہ: تذکرے اور صحبتیں، شیخ الاسلام ڈاکٹر محمد طاہر القادری، منہاج القرآن پبلی کیشنز${pg ? `، ص ${pg}` : ''}۔`
     : EN ? `— ${sn.name}, in In the Company of Saints by Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri (French edition: Le Conseil des Saints, Éditions Minhaj${pg ? `, pp. ${pg}` : ''}).`
     : `— ${sn.name}, rapporté dans Le Conseil des Saints, Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri, Éditions Minhaj${pg ? `, p. ${pg}` : ''}.`;
-  return [QQ(txt), ref, src ? `${L('Source citée : ', 'Source cited: ')}${src}${UR ? '' : ''}` : '', SITE + '#' + id].filter(Boolean).join('\n') };
+  return [QQ(txt), ref, src ? `${L('Source citée : ', 'Source cited: ')}${src}${UR ? '' : ''}` : ''].filter(Boolean).join('\n') };
 const QQ = x => UR ? `’’${x}‘‘` : EN ? `“${x}”` : `« ${x} »`;
 const now = new Date();
 let dayIx = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % CONS.length;
